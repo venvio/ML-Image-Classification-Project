@@ -1,0 +1,124 @@
+{
+  "python": "3.14.5",
+  "numpy": "2.5.5",
+  "pandas": "3.1.2",
+  "scikit_learn": "1.9.1",
+  "split_seed": 0,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "primary_metric": "test accuracy",
+  "training_size": 50000,
+  "validation_size": 10000,
+  "test_size": 10000,
+  "tuning_grids": {
+    "logreg": [
+      {
+        "C": 0.001
+      },
+      {
+        "C": 0.01
+      },
+      {
+        "C": 0.1
+      },
+      {
+        "C": 1.0
+      },
+      {
+        "C": 10.0
+      },
+      {
+        "C": 100.0
+      }
+    ],
+    "knn": [
+      {
+        "n_neighbors": 1
+      },
+      {
+        "n_neighbors": 3
+      },
+      {
+        "n_neighbors": 5
+      },
+      {
+        "n_neighbors": 7
+      },
+      {
+        "n_neighbors": 9
+      },
+      {
+        "n_neighbors": 15
+      }
+    ],
+    "mlp": [
+      {
+        "hidden_layer_sizes": [
+          256
+        ],
+        "alpha": 0.0001
+      },
+      {
+        "hidden_layer_sizes": [
+          256
+        ],
+        "alpha": 0.001
+      },
+      {
+        "hidden_layer_sizes": [
+          256,
+          128
+        ],
+        "alpha": 0.0001
+      },
+      {
+        "hidden_layer_sizes": [
+          256,
+          128
+        ],
+        "alpha": 0.001
+      },
+      {
+        "hidden_layer_sizes": [
+          512,
+          256
+        ],
+        "alpha": 0.0001
+      },
+      {
+        "hidden_layer_sizes": [
+          512,
+          256
+        ],
+        "alpha": 0.001
+      }
+    ]
+  },
+  "research_question_part": "why the models fail differently (class level)",
+  "setting": "models trained on clean data; clean, noisy and occluded test images",
+  "conditions": {
+    "clean": "no change",
+    "noise_0.3": "Gaussian sigma 0.3, seed 0",
+    "missing_region_10": "one random 10x10 square set to 0, seed 0"
+  },
+  "model_seed": 0,
+  "validation_selected_hyperparameters": {
+    "logreg": {
+      "C": 0.1
+    },
+    "knn": {
+      "n_neighbors": 3
+    },
+    "mlp": {
+      "hidden_layer_sizes": [
+        256,
+        128
+      ],
+      "alpha": 0.001
+    }
+  },
+  "quick_mode": false
+}

@@ -1,0 +1,91 @@
+model,condition,class,recall,accuracy_overall
+logreg,clean,T-shirt/top,0.812,0.8436
+logreg,clean,Trouser,0.953,0.8436
+logreg,clean,Pullover,0.738,0.8436
+logreg,clean,Dress,0.871,0.8436
+logreg,clean,Coat,0.759,0.8436
+logreg,clean,Sandal,0.929,0.8436
+logreg,clean,Shirt,0.567,0.8436
+logreg,clean,Sneaker,0.931,0.8436
+logreg,clean,Bag,0.94,0.8436
+logreg,clean,Ankle boot,0.936,0.8436
+knn,clean,T-shirt/top,0.855,0.8491
+knn,clean,Trouser,0.97,0.8491
+knn,clean,Pullover,0.807,0.8491
+knn,clean,Dress,0.85,0.8491
+knn,clean,Coat,0.73,0.8491
+knn,clean,Sandal,0.835,0.8491
+knn,clean,Shirt,0.581,0.8491
+knn,clean,Sneaker,0.948,0.8491
+knn,clean,Bag,0.95,0.8491
+knn,clean,Ankle boot,0.965,0.8491
+mlp,clean,T-shirt/top,0.839,0.8861
+mlp,clean,Trouser,0.974,0.8861
+mlp,clean,Pullover,0.803,0.8861
+mlp,clean,Dress,0.913,0.8861
+mlp,clean,Coat,0.818,0.8861
+mlp,clean,Sandal,0.958,0.8861
+mlp,clean,Shirt,0.671,0.8861
+mlp,clean,Sneaker,0.939,0.8861
+mlp,clean,Bag,0.979,0.8861
+mlp,clean,Ankle boot,0.967,0.8861
+logreg,noise_0.3,T-shirt/top,0.748,0.7101
+logreg,noise_0.3,Trouser,0.953,0.7101
+logreg,noise_0.3,Pullover,0.637,0.7101
+logreg,noise_0.3,Dress,0.715,0.7101
+logreg,noise_0.3,Coat,0.419,0.7101
+logreg,noise_0.3,Sandal,0.542,0.7101
+logreg,noise_0.3,Shirt,0.55,0.7101
+logreg,noise_0.3,Sneaker,0.625,0.7101
+logreg,noise_0.3,Bag,0.979,0.7101
+logreg,noise_0.3,Ankle boot,0.933,0.7101
+knn,noise_0.3,T-shirt/top,0.848,0.801
+knn,noise_0.3,Trouser,0.953,0.801
+knn,noise_0.3,Pullover,0.795,0.801
+knn,noise_0.3,Dress,0.789,0.801
+knn,noise_0.3,Coat,0.656,0.801
+knn,noise_0.3,Sandal,0.629,0.801
+knn,noise_0.3,Shirt,0.521,0.801
+knn,noise_0.3,Sneaker,0.918,0.801
+knn,noise_0.3,Bag,0.934,0.801
+knn,noise_0.3,Ankle boot,0.967,0.801
+mlp,noise_0.3,T-shirt/top,0.571,0.5297
+mlp,noise_0.3,Trouser,0.924,0.5297
+mlp,noise_0.3,Pullover,0.272,0.5297
+mlp,noise_0.3,Dress,0.626,0.5297
+mlp,noise_0.3,Coat,0.286,0.5297
+mlp,noise_0.3,Sandal,0.293,0.5297
+mlp,noise_0.3,Shirt,0.293,0.5297
+mlp,noise_0.3,Sneaker,0.081,0.5297
+mlp,noise_0.3,Bag,0.996,0.5297
+mlp,noise_0.3,Ankle boot,0.955,0.5297
+logreg,missing_region_10,T-shirt/top,0.736,0.7241
+logreg,missing_region_10,Trouser,0.917,0.7241
+logreg,missing_region_10,Pullover,0.631,0.7241
+logreg,missing_region_10,Dress,0.77,0.7241
+logreg,missing_region_10,Coat,0.561,0.7241
+logreg,missing_region_10,Sandal,0.891,0.7241
+logreg,missing_region_10,Shirt,0.472,0.7241
+logreg,missing_region_10,Sneaker,0.725,0.7241
+logreg,missing_region_10,Bag,0.786,0.7241
+logreg,missing_region_10,Ankle boot,0.752,0.7241
+knn,missing_region_10,T-shirt/top,0.817,0.7703
+knn,missing_region_10,Trouser,0.933,0.7703
+knn,missing_region_10,Pullover,0.767,0.7703
+knn,missing_region_10,Dress,0.752,0.7703
+knn,missing_region_10,Coat,0.532,0.7703
+knn,missing_region_10,Sandal,0.827,0.7703
+knn,missing_region_10,Shirt,0.488,0.7703
+knn,missing_region_10,Sneaker,0.856,0.7703
+knn,missing_region_10,Bag,0.854,0.7703
+knn,missing_region_10,Ankle boot,0.877,0.7703
+mlp,missing_region_10,T-shirt/top,0.775,0.7644
+mlp,missing_region_10,Trouser,0.914,0.7644
+mlp,missing_region_10,Pullover,0.727,0.7644
+mlp,missing_region_10,Dress,0.835,0.7644
+mlp,missing_region_10,Coat,0.585,0.7644
+mlp,missing_region_10,Sandal,0.928,0.7644
+mlp,missing_region_10,Shirt,0.491,0.7644
+mlp,missing_region_10,Sneaker,0.783,0.7644
+mlp,missing_region_10,Bag,0.878,0.7644
+mlp,missing_region_10,Ankle boot,0.728,0.7644

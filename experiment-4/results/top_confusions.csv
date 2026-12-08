@@ -1,0 +1,46 @@
+model,condition,true,predicted,count,share_of_all_errors
+logreg,clean,Shirt,T-shirt/top,135,0.08631713554987212
+logreg,clean,Pullover,Coat,131,0.08375959079283887
+logreg,clean,Shirt,Pullover,124,0.0792838874680307
+logreg,clean,Coat,Pullover,108,0.06905370843989769
+logreg,clean,Shirt,Coat,106,0.06777493606138107
+knn,clean,Shirt,T-shirt/top,182,0.12060967528164347
+knn,clean,Coat,Pullover,154,0.10205434062292909
+knn,clean,Shirt,Pullover,141,0.09343936381709742
+knn,clean,T-shirt/top,Shirt,101,0.06693174287607687
+knn,clean,Sandal,Sneaker,89,0.058979456593770706
+mlp,clean,Shirt,T-shirt/top,123,0.10798946444249341
+mlp,clean,Pullover,Coat,104,0.0913081650570676
+mlp,clean,T-shirt/top,Shirt,100,0.08779631255487269
+mlp,clean,Shirt,Pullover,83,0.07287093942054433
+mlp,clean,Coat,Pullover,80,0.07023705004389816
+logreg,noise_0.3,Sandal,Bag,376,0.12969989651604003
+logreg,noise_0.3,Coat,Shirt,259,0.08934115212142119
+logreg,noise_0.3,Sneaker,Bag,202,0.06967919972404277
+logreg,noise_0.3,Pullover,Shirt,199,0.06864436012418075
+logreg,noise_0.3,Coat,Pullover,197,0.06795446705760608
+knn,noise_0.3,Coat,Pullover,207,0.10402010050251256
+knn,noise_0.3,Shirt,T-shirt/top,203,0.10201005025125628
+knn,noise_0.3,Shirt,Pullover,185,0.09296482412060302
+knn,noise_0.3,Sandal,Sneaker,144,0.07236180904522613
+knn,noise_0.3,Sandal,Ankle boot,112,0.05628140703517588
+mlp,noise_0.3,Sneaker,Bag,641,0.13629598128853923
+mlp,noise_0.3,Coat,Bag,604,0.12842866255581545
+mlp,noise_0.3,Pullover,Bag,567,0.12056134382309164
+mlp,noise_0.3,Sandal,Bag,549,0.11673399957473952
+mlp,noise_0.3,Shirt,Bag,504,0.10716563895385924
+logreg,missing_region_10,Sneaker,Sandal,235,0.08517578832910475
+logreg,missing_region_10,Ankle boot,Sandal,187,0.06777818050018122
+logreg,missing_region_10,Coat,Pullover,151,0.05472997462848858
+logreg,missing_region_10,Coat,Shirt,143,0.051830373323667994
+logreg,missing_region_10,Shirt,T-shirt/top,138,0.05001812250815513
+knn,missing_region_10,Coat,Pullover,263,0.11449717022202874
+knn,missing_region_10,Shirt,T-shirt/top,199,0.08663474096647801
+knn,missing_region_10,Shirt,Pullover,169,0.07357422725293862
+knn,missing_region_10,Sandal,Sneaker,118,0.051371353939921635
+knn,missing_region_10,T-shirt/top,Shirt,111,0.04832390074009578
+mlp,missing_region_10,Ankle boot,Sandal,238,0.10101867572156197
+mlp,missing_region_10,Shirt,T-shirt/top,173,0.0734295415959253
+mlp,missing_region_10,Sneaker,Sandal,172,0.0730050933786078
+mlp,missing_region_10,Coat,Pullover,169,0.07173174872665534
+mlp,missing_region_10,Shirt,Coat,107,0.045415959252971136
