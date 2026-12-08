@@ -1,27 +1,3 @@
-"""Class-level analysis - WHY do the models fail differently? Per-class
-performance and error analysis.
-
-Owner: Pranali
-
-Explains WHY logistic regression, kNN and the MLP fail differently. Each model
-is trained on the clean 50k training split with hyperparameters frozen from
-validation tuning (seed 0), then evaluated on the official test set in three
-conditions: clean, Gaussian noise sigma = 0.3, and a missing 10x10 region
-(test images only; same generators as the noise and missing-regions experiments).
-
-Downloads Fashion-MNIST into ./data/fashion_mnist, then writes into ./results:
-  validation_tuning.csv
-  per_class_recall.csv        recall per class x model x condition
-  top_confusions.csv          most frequent (true -> predicted) errors
-  model_disagreements.csv     how often one model is right and another wrong
-  confusion_<condition>.png   row-normalised confusion matrices
-  per_class_recall.png        recall per class on the clean test set
-  errors_<model>.png          misclassified clean test images
-  logreg_templates.png        logistic regression weights per class
-  settings.json
-
-Usage: python run_class_level_analysis.py [--quick]
-"""
 import argparse
 import gzip
 import json
@@ -48,11 +24,7 @@ from sklearn.neural_network import MLPClassifier
 warnings.filterwarnings("ignore", message="Got `batch_size` less than 1")
 
 
-# ---------------------------------------------------------------------------
-# Settings shared with every experiment (identical in each script so all
-# experiments use the same split, models and tuning budget)
-# ---------------------------------------------------------------------------
-SEED = 0                          # train/validation split seed (same as kNN ablation)
+SEED = 0                          # train/validation split seed
 SEEDS = [0, 1, 2]                 # repeats for stochastic procedures
 N_CLASSES = 10
 CLASS_NAMES = ["T-shirt/top", "Trouser", "Pullover", "Dress", "Coat",
@@ -83,12 +55,8 @@ FILES = [
     "t10k-labels-idx1-ubyte.gz",
 ]
 
-
-# ---------------------------------------------------------------------------
-# Data: download, load, scale, split
-# ---------------------------------------------------------------------------
+# Data
 def download_dataset():
-    """Download the four official Fashion-MNIST data files if not present."""
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     for filename in FILES:
         destination = DATA_DIR / filename
@@ -102,7 +70,6 @@ def download_dataset():
 
 
 def load_dataset():
-    """Read Fashion-MNIST IDX files from this script's local data directory."""
     download_dataset()
 
     def read(filename, offset, count, shape):
@@ -120,15 +87,10 @@ def load_dataset():
 
 
 def flatten_scale(images):
-    """Flatten 28x28 images and scale pixel intensities into [0, 1]."""
     return images.reshape(len(images), 784).astype(np.float32) / 255.0
 
 
 def prepare_data(quick=False):
-    """Stratified 50k train / 10k validation split of the official training
-    data (seed 0, identical to the kNN ablation). The official 10k test set
-    is only used for final evaluation.
-    """
     x_all_img, y_all, x_test_img, y_test = load_dataset()
     x_all, x_test = flatten_scale(x_all_img), flatten_scale(x_test_img)
     x_train, x_val, y_train, y_val = train_test_split(
@@ -146,8 +108,6 @@ def prepare_data(quick=False):
 
 
 def add_test_noise(images, sigma, seed):
-    """Gaussian noise on test inputs only, clipped to [0, 1].
-    Same generator as the kNN ablation, so noisy test images are identical."""
     if sigma == 0:
         return images.copy()
     rng = np.random.default_rng([seed, int(round(sigma * 1000)), 1])
@@ -156,7 +116,6 @@ def add_test_noise(images, sigma, seed):
 
 
 def add_test_occlusion(images, size, seed):
-    """Zero out one random size x size square per test image (missing region)."""
     if size == 0:
         return images.copy()
     rng = np.random.default_rng([seed, size, 2])
@@ -167,10 +126,7 @@ def add_test_occlusion(images, size, seed):
         imgs[i, r:r + size, c:c + size] = 0.0
     return imgs.reshape(len(imgs), 784)
 
-
-# ---------------------------------------------------------------------------
 # Models, scoring and validation tuning
-# ---------------------------------------------------------------------------
 def build_model(name, params=None, seed=0):
     params = dict(params or {})
     if name == "majority":
@@ -194,14 +150,12 @@ def scores(y_true, y_pred):
 
 
 def tune_models(d):
-    """Pick each model's configuration by validation accuracy (6 configs each).
-    Ties keep the first (simplest) configuration."""
     rows, best = [], {}
     for name in BASELINES:
         m = build_model(name).fit(d["x_train"], d["y_train"])
         rows.append({"model": name, "params": "{}", **scores(d["y_val"], m.predict(d["x_val"]))})
 
-    # kNN: neighbours computed once, every k scored from the same list
+    # kNN
     ks = [p["n_neighbors"] for p in TUNING_GRIDS["knn"]]
     nn = NearestNeighbors(n_neighbors=max(ks), algorithm="brute", n_jobs=-1).fit(d["x_train"])
     neigh = d["y_train"][nn.kneighbors(d["x_val"], return_distance=False)]
@@ -246,7 +200,6 @@ STYLE = {"majority": dict(color="#9e9e9e", ls=":"),
 
 
 def plot_curve(summary, x_col, xlabel, title, filename, logx=False):
-    """One line per model: test accuracy mean +/- sd against severity."""
     fig, ax = plt.subplots(figsize=(6.5, 4.2))
     for name in BASELINES + MODELS:
         s = summary[summary.model == name].sort_values(x_col)
@@ -275,10 +228,7 @@ def save_settings(extra):
     with open(RESULTS_DIR / "settings.json", "w") as stream:
         json.dump(settings, stream, indent=2, default=lambda o: list(o) if isinstance(o, tuple) else str(o))
 
-
-# ---------------------------------------------------------------------------
 # Experiment 4
-# ---------------------------------------------------------------------------
 CONDITIONS = {
     "clean": lambda x: x,
     "noise_0.3": lambda x: add_test_noise(x, 0.3, 0),
