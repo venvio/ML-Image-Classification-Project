@@ -15,6 +15,9 @@ The research question will be explored by conducting various experiments.
 
 ## Experiment \#2 (Nick)
 * Goal: Evaluate changes in input
+### How to Run
+* Run all cells in `experiment_2.ipynb`
+* Afterward, run `plot_results.ipynb` to create the plot
 
 ## Experiment \#3 (Usha)
 * Goal: Ablation
