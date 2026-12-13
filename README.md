@@ -31,7 +31,7 @@ python run_knn_ablation.py
 ```
 
 The script downloads Fashion-MNIST into experiments/knn_ablation/data/ on the first run.
-Outputs (in experiments/knn_ablation/results/):
+* Outputs (in experiments/knn_ablation/results/):
 - knn_ablation_raw.csv: accuracy and macro-F1 for each evaluation, k, and test condition
 - knn_ablation_summary.csv: noisy-test results summarized by mean and standard deviation, clean-test results are reported once
 - knn_ablation_curve.png: plots accuracy and macro-F1 across the tested k values for clean test inputs and each noise level.
