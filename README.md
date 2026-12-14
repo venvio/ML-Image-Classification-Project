@@ -39,4 +39,28 @@ The script downloads Fashion-MNIST into experiments/knn_ablation/data/ on the fi
 * settings.json: split and noise seeds, k values, noise levels, validation-selected k, and package versions
 
 ## Experiment \#4 (Pranali)
-* Goal: Report class-level performance among models.
+* Goal: Analyze class-level performance to explain why logistic regression (LR), kNN, and the MLP fail differently on clean, noisy, and partly missing test images.
+
+**How to Run**
+```bash
+pip install -r requirements.txt
+cd experiment-4
+python run_class_level_analysis.py
+```
+
+To install only the packages this script needs:
+
+```bash
+pip install scikit-learn==1.9.1 "numpy>=2.5.4,<2.6" "pandas>=3.1.1,<3.2" matplotlib==3.11.2
+```
+
+**Outputs (in experiment-4/results/):**
+* per_class_recall.csv: recall for each class, model, and test condition, plus overall accuracy
+* top_confusions.csv: the five most frequent (true → predicted) errors for each model and condition, with their share of all errors
+* model_disagreements.csv: number of test images one model classifies correctly and another does not
+* confusion_clean.png, confusion_noise_0.3.png, confusion_missing_region_10.png: row-normalized confusion matrices for LR, kNN, and MLP
+* per_class_recall.png: recall per class on clean test images
+* errors_logreg.png, errors_knn.png, errors_mlp.png: examples of misclassified clean test images
+* logreg_templates.png: logistic regression weights for each class
+* validation_tuning.csv: validation accuracy for every tuned configuration and both baselines
+* settings.json: split seed, test conditions, selected hyperparameters, and package versions
