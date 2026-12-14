@@ -12,6 +12,24 @@ The research question will be explored by conducting various experiments.
 
 ## Experiment \#1 (Joshua)
 * Goal: Compare performance using different amounts of training data.
+### How to Run
+* Create a virtual environment:
+```bash
+python3 -m venv .venv 
+```
+* Activate it:
+```bash
+source .venv/bin/activate
+```
+* Ensure the project dependencies are installed:
+```bash
+pip install -r requirements.txt
+```
+* Run Jupyter notebook:
+```bash
+jupyter notebook
+```
+* Run the cells found in `experiment_1/experiment_1.ipynb`.
 
 ## Experiment \#2 (Nick)
 * Goal: Evaluate changes in input
