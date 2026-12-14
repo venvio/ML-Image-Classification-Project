@@ -44,7 +44,7 @@ jupyter notebook
 
 ```bash
 pip install -r requirements.txt
-cd experiments/knn_ablation
+cd experiment_3/knn_ablation
 python run_knn_ablation.py
 ```
 
@@ -62,7 +62,7 @@ The script downloads Fashion-MNIST into experiments/knn_ablation/data/ on the fi
 **How to Run**
 ```bash
 pip install -r requirements.txt
-cd experiment-4
+cd experiment_4
 python run_class_level_analysis.py
 ```
 
